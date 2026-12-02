@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ورود الأمل | ورد صناعي في الجزائر</title>
+  <meta name="description" content="ورد صناعي بجودة عالية، توصيل لجميع الولايات. اطلب عبر واتساب.">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --plum: #3b1f3a;
+      --rose: #d6336c;
+      --leaf: #2f6b4f;
+      --blush: #f9e4ec;
+      --paper: #fdf9fb;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Tajawal, Tahoma, Arial, sans-serif; background: var(--paper); color: var(--plum); line-height: 1.8; }
+    a { color: inherit; }
+
+    /* الأزرار */
+    .btn { display: inline-block; padding: 12px 28px; border-radius: 10px; text-decoration: none; font-weight: 700; margin: 6px; }
+    .btn-wa { background: #1fa855; color: #fff; }
+    .btn-line { border: 2px solid #fff; color: #fff; }
+    .btn-buy { background: var(--rose); color: #fff; padding: 8px 20px; margin: 0; }
+
+    /* القسم الأول */
+    .hero { background: var(--plum); color: #fff; text-align: center; padding: 70px 20px 60px; }
+    .hero h1 { font-size: clamp(2.2rem, 7vw, 3.6rem); font-weight: 800; }
+    .hero p { max-width: 520px; margin: 12px auto 26px; color: #f1d7e2; font-size: 1.1rem; }
+
+    /* الأقسام */
+    section { padding: 50px 20px; max-width: 960px; margin: auto; }
+    h2 { font-size: 1.8rem; margin-bottom: 24px; }
+
+    /* المنتجات */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; }
+    .item { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #efd6e0; }
+    /* الصورة: عوّض الإيموجي بصورة حقيقية (انظر التعليق في الأسفل) */
+    .photo { height: 190px; display: flex; align-items: center; justify-content: center; font-size: 4rem; background: var(--blush); background-size: cover; background-position: center; }
+    .item .info { padding: 16px; }
+    .item h3 { font-size: 1.1rem; }
+    .item .sub { font-size: .9rem; color: #7a5a72; }
+    .row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+    .price { font-weight: 800; color: var(--rose); font-size: 1.15rem; }
+
+    /* لماذا الورد الصناعي */
+    .why { background: var(--blush); max-width: none; }
+    .why .wrap { max-width: 960px; margin: auto; }
+    .why ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .why li { border-right: 4px solid var(--leaf); padding-right: 14px; }
+    .why strong { display: block; font-size: 1.1rem; }
+
+    /* التواصل */
+    .contact { text-align: center; }
+    .contact iframe { width: 100%; height: 280px; border: 0; border-radius: 16px; margin-top: 20px; }
+
+    footer { background: var(--plum); color: #d9b8c8; text-align: center; padding: 20px; font-size: .9rem; }
+
+    /* زر واتساب الثابت */
+    .float-wa { position: fixed; bottom: 18px; left: 18px; background: #1fa855; color: #fff; padding: 13px 22px; border-radius: 40px; text-decoration: none; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,.3); z-index: 10; }
+    a:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+
+  <!-- القسم الأول -->
+  <header class="hero">
+    <h1>ورود الأمل</h1>
+    <p>ورد صناعي بألوان تبقى كما هي، يزيّن بيتك ومناسباتك بلا سقي ولا ذبول.</p>
+    <a class="btn btn-wa" data-wa="السلام عليكم، نحب نطلب ورد">اطلب عبر واتساب</a>
+    <a class="btn btn-line" data-call>اتصل بنا</a>
+  </header>
+
+  <!-- المنتجات: انسخ كتلة item وبدّل الاسم والسعر -->
+  <section id="products">
+    <h2>منتجاتنا</h2>
+    <div class="grid">
+
+      <div class="item">
+        <div class="photo" data-img="bch.png">🌹</div>
+        <div class="info">
+          <h3>باقة ورد أحمر</h3>
+          <p class="sub">12 وردة مع تغليف</p>
+          <div class="row"><span class="price">2500 دج</span><a class="btn btn-buy" data-wa="السلام عليكم، نحب نطلب: باقة ورد أحمر">اطلب</a></div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="photo" data-img="images/pink.jpg">🌸</div>
+        <div class="info">
+          <h3>باقة وردي</h3>
+          <p class="sub">منوّعة للهدايا</p>
+          <div class="row"><span class="price">2000 دج</span><a class="btn btn-buy" data-wa="السلام عليكم، نحب نطلب: باقة وردي">اطلب</a></div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="photo" data-img="images/vase.jpg">💐</div>
+        <div class="info">
+          <h3>مزهرية مع ورد</h3>
+          <p class="sub">جاهزة للطاولة</p>
+          <div class="row"><span class="price">3500 دج</span><a class="btn btn-buy" data-wa="السلام عليكم، نحب نطلب: مزهرية مع ورد">اطلب</a></div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="photo" data-img="images/sun.jpg">🌻</div>
+        <div class="info">
+          <h3>عباد الشمس</h3>
+          <p class="sub">6 أغصان طويلة</p>
+          <div class="row"><span class="price">1800 دج</span><a class="btn btn-buy" data-wa="السلام عليكم، نحب نطلب: عباد الشمس">اطلب</a></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- لماذا الورد الصناعي -->
+  <section class="why">
+    <div class="wrap">
+      <h2>ليش الورد الصناعي؟</h2>
+      <ul>
+        <li><strong>ما يذبلش</strong>يبقى بنفس الجمال شهور وسنين.</li>
+        <li><strong>بلا سقي ولا عناية</strong>تحطو في البيت وتنساه.</li>
+        <li><strong>توصيل لجميع الولايات</strong>تطلب بواتساب ويوصلك لباب الدار.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- التواصل والخريطة -->
+  <section class="contact" id="contact">
+    <h2>تواصل معنا</h2>
+    <p>الطلبات كل يوم من 9:00 صباحاً إلى 8:00 مساءً</p>
+    <a class="btn btn-wa" data-wa="السلام عليكم، عندي استفسار">راسلنا على واتساب</a>
+    <!-- الخريطة: من Google Maps ← مشاركة ← تضمين خريطة، وبدّل سطر iframe كامل -->
+    <iframe src="https://www.google.com/maps?q=Algiers&output=embed" loading="lazy" title="موقعنا"></iframe>
+  </section>
+
+  <footer>© 2026 ورود الأمل — جميع الحقوق محفوظة</footer>
+
+  <a class="float-wa" data-wa="السلام عليكم">واتساب</a>
+
+  <script>
+    // غيّر الرقم هنا فقط: 213 ثم الرقم بدون الصفر
+    const NUMBER = "213661000000";
+
+    // يبني روابط واتساب لكل الأزرار تلقائياً
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      a.href = "https://wa.me/" + NUMBER + "?text=" + encodeURIComponent(a.dataset.wa);
+    });
+
+    // زر الاتصال
+    document.querySelectorAll("[data-call]").forEach(function (a) {
+      a.href = "tel:+" + NUMBER;
+    });
+
+    // الصور: ضع صورك في مجلد images، وإذا وُجدت الصورة تعوّض الإيموجي
+    document.querySelectorAll("[data-img]").forEach(function (box) {
+      var img = new Image();
+      img.onload = function () {
+        box.style.backgroundImage = "url('" + box.dataset.img + "')";
+        box.textContent = "";
+      };
+      img.src = box.dataset.img;
+    });
+  </script>
+</body>
+</html>
