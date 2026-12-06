@@ -1,170 +1,868 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ورود الأمل | ورد صناعي في الجزائر</title>
-  <meta name="description" content="ورد صناعي بجودة عالية، توصيل لجميع الولايات. اطلب عبر واتساب.">
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أيوب للورود | Ayoub Floral Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --plum: #3b1f3a;
-      --rose: #d6336c;
-      --leaf: #2f6b4f;
-      --blush: #f9e4ec;
-      --paper: #fdf9fb;
+      --bg-main: #0e1110;
+      --bg-card: #161b19;
+      --bg-elevated: #1e2522;
+      --border-subtle: rgba(212, 175, 55, 0.18);
+      --accent-gold: #d4af37;
+      --accent-gold-soft: rgba(212, 175, 55, 0.14);
+      --accent-emerald: #1f5c46;
+      --text-main: #f4f5f4;
+      --text-muted: #a6b0ab;
+      --success: #2ecc71;
+      --radius: 14px;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { font-family: Tajawal, Tahoma, Arial, sans-serif; background: var(--paper); color: var(--plum); line-height: 1.8; }
-    a { color: inherit; }
 
-    /* الأزرار */
-    .btn { display: inline-block; padding: 12px 28px; border-radius: 10px; text-decoration: none; font-weight: 700; margin: 6px; }
-    .btn-wa { background: #1fa855; color: #fff; }
-    .btn-line { border: 2px solid #fff; color: #fff; }
-    .btn-buy { background: var(--rose); color: #fff; padding: 8px 20px; margin: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    /* القسم الأول */
-    .hero { background: var(--plum); color: #fff; text-align: center; padding: 70px 20px 60px; }
-    .hero h1 { font-size: clamp(2.2rem, 7vw, 3.6rem); font-weight: 800; }
-    .hero p { max-width: 520px; margin: 12px auto 26px; color: #f1d7e2; font-size: 1.1rem; }
+    html {
+      scroll-behavior: smooth;
+    }
 
-    /* الأقسام */
-    section { padding: 50px 20px; max-width: 960px; margin: auto; }
-    h2 { font-size: 1.8rem; margin-bottom: 24px; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
 
-    /* المنتجات */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; }
-    .item { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #efd6e0; }
-    /* الصورة: عوّض الإيموجي بصورة حقيقية (انظر التعليق في الأسفل) */
-    .photo { height: 190px; display: flex; align-items: center; justify-content: center; font-size: 4rem; background: var(--blush); background-size: cover; background-position: center; }
-    .item .info { padding: 16px; }
-    .item h3 { font-size: 1.1rem; }
-    .item .sub { font-size: .9rem; color: #7a5a72; }
-    .row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
-    .price { font-weight: 800; color: var(--rose); font-size: 1.15rem; }
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(14, 17, 16, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
 
-    /* لماذا الورد الصناعي */
-    .why { background: var(--blush); max-width: none; }
-    .why .wrap { max-width: 960px; margin: auto; }
-    .why ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-    .why li { border-right: 4px solid var(--leaf); padding-right: 14px; }
-    .why strong { display: block; font-size: 1.1rem; }
+    .nav-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
 
-    /* التواصل */
-    .contact { text-align: center; }
-    .contact iframe { width: 100%; height: 280px; border: 0; border-radius: 16px; margin-top: 20px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
 
-    footer { background: var(--plum); color: #d9b8c8; text-align: center; padding: 20px; font-size: .9rem; }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-emerald), #113629);
+      border: 1px solid var(--accent-gold);
+      display: grid;
+      place-items: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--accent-gold);
+    }
 
-    /* زر واتساب الثابت */
-    .float-wa { position: fixed; bottom: 18px; left: 18px; background: #1fa855; color: #fff; padding: 13px 22px; border-radius: 40px; text-decoration: none; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,.3); z-index: 10; }
-    a:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--accent-gold);
+      display: block;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent-gold);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e0be4c, #b89222);
+      color: #0e1110;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-gold);
+      background: var(--accent-gold-soft);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1220px;
+      margin: 28px auto 0;
+      padding: 0 20px;
+    }
+
+    .hero-box {
+      background: linear-gradient(125deg, #151c19 0%, #10261e 55%, #191610 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 42px 32px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 3.3vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: var(--accent-gold);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 620px;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: rgba(14, 17, 16, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--accent-gold);
+      font-weight: 800;
+    }
+
+    .stat-card span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1220px;
+      margin: 56px auto 0;
+      padding: 0 20px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Products Grid - Fixed Consistent Card Sizing */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 290px));
+      justify-content: start;
+      gap: 22px;
+    }
+
+    .product-card {
+      width: 100%;
+      max-width: 290px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-gold);
+    }
+
+    .product-img-wrap {
+      width: 100%;
+      height: 210px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .product-cat {
+      font-size: 0.76rem;
+      color: var(--accent-gold);
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .product-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .product-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .product-price {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+    }
+
+    /* Order & Delivery Section */
+    .order-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: var(--accent-gold);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 11px 13px;
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .summary-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .summary-row.total {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 10px;
+      margin-top: 8px;
+      margin-bottom: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .summary-row.total span:last-child {
+      color: var(--accent-gold);
+    }
+
+    /* Carriers & Map */
+    .carriers-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .carrier-item {
+      background: var(--bg-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .carrier-item strong {
+      color: var(--text-main);
+    }
+
+    .carrier-item span {
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    .map-box {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      height: 260px;
+      background: var(--bg-elevated);
+    }
+
+    .map-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    footer {
+      margin-top: 64px;
+      border-top: 1px solid var(--border-subtle);
+      background: #0a0d0c;
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    footer strong {
+      color: var(--accent-gold);
+    }
+
+    @media (max-width: 900px) {
+      .hero-box,
+      .order-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      }
+
+      .product-card {
+        max-width: 100%;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <!-- القسم الأول -->
-  <header class="hero">
-    <h1>ورود الأمل</h1>
-    <p>ورد صناعي بألوان تبقى كما هي، يزيّن بيتك ومناسباتك بلا سقي ولا ذبول.</p>
-    <a class="btn btn-wa" data-wa="السلام عليكم، نحب نطلب ورد">اطلب عبر واتساب</a>
-    <a class="btn btn-line" data-call>اتصل بنا</a>
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-mark">A</div>
+        <div>
+          <span class="brand-title">أيوب للورود</span>
+          <span class="brand-sub">AYOUB FLOWERS • تنسيق وتوصيل</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#products">الباقات والمنتجات</a>
+        <a href="#order">إتمام الطلب</a>
+        <a href="#delivery">التوصيل والخريطة</a>
+      </nav>
+      <a href="#order" class="btn-gold">اطلب الآن</a>
+    </div>
   </header>
 
-  <!-- المنتجات: انسخ كتلة item وبدّل الاسم والسعر -->
+  <section class="hero">
+    <div class="hero-box">
+      <div>
+        <span class="hero-tag">تشكيلة مختارة بعناية • توصيل لـ 58 ولاية</span>
+        <h1>فخامة الورد الطبيعي بلمسة <span>أيوب</span></h1>
+        <p>
+          باقات مصممة بذوق رفيع للمناسبات الخاصة، الهدايا الراقية، واللحظات التي تبقى في الذاكرة. اختر باقتك، حدد ولايتك وشركة التوصيل، وأرسل طلبك مباشرة عبر واتساب.
+        </p>
+        <div class="hero-actions">
+          <a href="#products" class="btn-gold">تصفح المنتجات</a>
+          <a href="#order" class="btn-outline">احسب سعر التوصيل</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <strong>58 ولاية</strong>
+          <span>تغطية شاملة عبر شركات التوصيل</span>
+        </div>
+        <div class="stat-card">
+          <strong>طلب فوري</strong>
+          <span>تأكيد مباشر عبر واتساب</span>
+        </div>
+        <div class="stat-card">
+          <strong>ورد طازج</strong>
+          <span>تنسيق يومي متقن</span>
+        </div>
+        <div class="stat-card">
+          <strong>دفع مرن</strong>
+          <span>حسب الولاية وخيار التوصيل</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="products">
-    <h2>منتجاتنا</h2>
-    <div class="grid">
+    <div class="section-head">
+      <div>
+        <h2>المنتجات والباقات</h2>
+        <p>اختر الباقة المناسبة ليتم إضافتها تلقائياً إلى نموذج الطلب</p>
+      </div>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
 
-      <div class="item">
-        <div class="photo" data-img="bch.png">🌹</div>
-        <div class="info">
-          <h3>باقة ورد أحمر</h3>
-          <p class="sub">12 وردة مع تغليف</p>
-          <div class="row"><span class="price">2500 دج</span><a class="btn btn-buy" data-wa="السلام عليكم، نحب نطلب: باقة ورد أحمر">اطلب</a></div>
+  <section id="order">
+    <div class="section-head">
+      <div>
+        <h2>نموذج الطلب والولاية</h2>
+        <p>املأ معلوماتك وسيتم تجهيز رسالة الطلب الكاملة على واتساب</p>
+      </div>
+    </div>
+
+    <div class="order-layout">
+      <form class="panel" id="orderForm">
+        <h3>معلومات الزبون والطلب</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="customerName">الاسم الكامل</label>
+            <input type="text" id="customerName" required placeholder="مثال: كريم بن علي" />
+          </div>
+
+          <div class="form-group">
+            <label for="customerPhone">رقم الهاتف</label>
+            <input type="tel" id="customerPhone" required placeholder="05XX XX XX XX" />
+          </div>
+
+          <div class="form-group">
+            <label for="wilayaSelect">الولاية</label>
+            <select id="wilayaSelect" required></select>
+          </div>
+
+          <div class="form-group">
+            <label for="carrierSelect">شركة التوصيل</label>
+            <select id="carrierSelect" required>
+              <option value="ZR Express|600">ZR Express (600 دج)</option>
+              <option value="Yalidine|700">Yalidine Express (700 دج)</option>
+              <option value="Noest Express|550">Noest Express (550 دج)</option>
+              <option value="توصيل محلي أيوب|400">توصيل محلي مباشر (400 دج)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="productSelect">المنتج / الباقة</label>
+            <select id="productSelect" required></select>
+          </div>
+
+          <div class="form-group">
+            <label for="qtyInput">الكمية</label>
+            <input type="number" id="qtyInput" min="1" max="50" value="1" required />
+          </div>
+
+          <div class="form-group full">
+            <label for="addressInput">العنوان / البلدية / ملاحظة للباقة</label>
+            <textarea id="addressInput" rows="2" placeholder="البلدية، نقطة قريبة، أو عبارة تُكتب على البطاقة..."></textarea>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-row">
+            <span>سعر المنتجات:</span>
+            <span id="subtotalText">0 دج</span>
+          </div>
+          <div class="summary-row">
+            <span>سعر التوصيل:</span>
+            <span id="shippingText">0 دج</span>
+          </div>
+          <div class="summary-row total">
+            <span>المجموع الإجمالي:</span>
+            <span id="totalText">0 دج</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 18px;">
+          <button type="submit" class="btn-gold" style="width: 100%; padding: 13px 20px; font-size: 1rem;">
+            إرسال الطلب عبر واتساب
+          </button>
+        </div>
+      </form>
+
+      <div id="delivery" class="panel">
+        <h3>شركات التوصيل وموقعنا</h3>
+        <div class="carriers-list">
+          <div class="carrier-item">
+            <strong>ZR Express</strong>
+            <span>توصيل للمكتب والمنزل</span>
+          </div>
+          <div class="carrier-item">
+            <strong>Yalidine Express</strong>
+            <span>تغطية وطنية واسعة</span>
+          </div>
+          <div class="carrier-item">
+            <strong>Noest Express</strong>
+            <span>توصيل سريع وموثوق</span>
+          </div>
+          <div class="carrier-item">
+            <strong>توصيل محلي (أيوب)</strong>
+            <span>للطلبات القريبة والمستعجلة</span>
+          </div>
+        </div>
+
+        <div class="map-box">
+          <iframe
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=1.60%2C36.22%2C1.70%2C36.30&layer=mapnik"
+            title="خريطة موقع أيوب للورود">
+          </iframe>
         </div>
       </div>
-
-      <div class="item">
-        <div class="photo" data-img="images/pink.jpg">🌸</div>
-        <div class="info">
-          <h3>باقة وردي</h3>
-          <p class="sub">منوّعة للهدايا</p>
-          <div class="row"><span class="price">2000 دج</span><a class="btn btn-buy" data-wa="السلام عليكم، نحب نطلب: باقة وردي">اطلب</a></div>
-        </div>
-      </div>
-
-      <div class="item">
-        <div class="photo" data-img="images/vase.jpg">💐</div>
-        <div class="info">
-          <h3>مزهرية مع ورد</h3>
-          <p class="sub">جاهزة للطاولة</p>
-          <div class="row"><span class="price">3500 دج</span><a class="btn btn-buy" data-wa="السلام عليكم، نحب نطلب: مزهرية مع ورد">اطلب</a></div>
-        </div>
-      </div>
-
-      <div class="item">
-        <div class="photo" data-img="images/sun.jpg">🌻</div>
-        <div class="info">
-          <h3>عباد الشمس</h3>
-          <p class="sub">6 أغصان طويلة</p>
-          <div class="row"><span class="price">1800 دج</span><a class="btn btn-buy" data-wa="السلام عليكم، نحب نطلب: عباد الشمس">اطلب</a></div>
-        </div>
-      </div>
-
     </div>
   </section>
 
-  <!-- لماذا الورد الصناعي -->
-  <section class="why">
-    <div class="wrap">
-      <h2>ليش الورد الصناعي؟</h2>
-      <ul>
-        <li><strong>ما يذبلش</strong>يبقى بنفس الجمال شهور وسنين.</li>
-        <li><strong>بلا سقي ولا عناية</strong>تحطو في البيت وتنساه.</li>
-        <li><strong>توصيل لجميع الولايات</strong>تطلب بواتساب ويوصلك لباب الدار.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- التواصل والخريطة -->
-  <section class="contact" id="contact">
-    <h2>تواصل معنا</h2>
-    <p>الطلبات كل يوم من 9:00 صباحاً إلى 8:00 مساءً</p>
-    <a class="btn btn-wa" data-wa="السلام عليكم، عندي استفسار">راسلنا على واتساب</a>
-    <!-- الخريطة: من Google Maps ← مشاركة ← تضمين خريطة، وبدّل سطر iframe كامل -->
-    <iframe src="https://www.google.com/maps?q=Algiers&output=embed" loading="lazy" title="موقعنا"></iframe>
-  </section>
-
-  <footer>© 2026 ورود الأمل — جميع الحقوق محفوظة</footer>
-
-  <a class="float-wa" data-wa="السلام عليكم">واتساب</a>
+  <footer>
+    <strong>أيوب للورود (Ayoub Flowers)</strong> — جميع الحقوق محفوظة © <span id="year"></span>
+  </footer>
 
   <script>
-    // غيّر الرقم هنا فقط: 213 ثم الرقم بدون الصفر
-    const NUMBER = "213661000000";
+    // بدّل رقم الواتساب هنا بصيغة دولية بدون أصفار بادئة أو زائد (مثال الجزائر: 2135XXXXXXXX)
+    const WHATSAPP_NUMBER = "213550000000";
 
-    // يبني روابط واتساب لكل الأزرار تلقائياً
-    document.querySelectorAll("[data-wa]").forEach(function (a) {
-      a.href = "https://wa.me/" + NUMBER + "?text=" + encodeURIComponent(a.dataset.wa);
+    const PRODUCTS = [
+      {
+        id: "royal-crimson",
+        category: "باقات فاخرة",
+        name: "باقة الملك القرمزية",
+        desc: "ورد جوري أحمر مختار بعناية مع تغليف أسود وذهبي أنيق.",
+        price: 4500,
+        img: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "emerald-garden",
+        category: "تنسيق خاص",
+        name: "حديقة الزمرد",
+        desc: "مزيج متوازن من الورود البيضاء والوردية مع لمسات خضراء طبيعية.",
+        price: 3800,
+        img: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "noir-box",
+        category: "صناديق هدايا",
+        name: "صندوق نوار الذهبي",
+        desc: "تنسيق ورد داخل علبة فاخرة مثالية لأعياد الميلاد والمفاجآت.",
+        price: 5200,
+        img: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "classic-solitaire",
+        category: "لمسة راقية",
+        name: "تشكيلة الكلاسيك",
+        desc: "باقة عملية وأنيقة مناسبة للزيارات والتهاني اليومية.",
+        price: 2900,
+        img: "https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    const WILAYAS = [
+      "01 - أدرار", "02 - الشلف", "03 - الأغواط", "04 - أم البواقي", "05 - باتنة",
+      "06 - بجاية", "07 - بسكرة", "08 - بشار", "09 - البليدة", "10 - البويرة",
+      "11 - تمنراست", "12 - تبسة", "13 - تلمسان", "14 - تيارت", "15 - تيزي وزو",
+      "16 - الجزائر", "17 - الجلفة", "18 - جيجل", "19 - سطيف", "20 - سعيدة",
+      "21 - سكيكدة", "22 - سيدي بلعباس", "23 - عنابة", "24 - قالمة", "25 - قسنطينة",
+      "26 - المدية", "27 - مستغانم", "28 - المسيلة", "29 - معسكر", "30 - ورقلة",
+      "31 - وهران", "32 - البيض", "33 - إليزي", "34 - برج بوعريريج", "35 - بومرداس",
+      "36 - الطارف", "37 - تندوف", "38 - تيسمسيلت", "39 - الوادي", "40 - خنشلة",
+      "41 - سوق أهراس", "42 - تيبازة", "43 - ميلة", "44 - عين الدفلى", "45 - النعامة",
+      "46 - عين تموشنت", "47 - غرداية", "48 - غليزان", "49 - تيميمون", "50 - برج باجي مختار",
+      "51 - أولاد جلال", "52 - بني عباس", "53 - إن صالح", "54 - إن قزام", "55 - تقرت",
+      "56 - جانت", "57 - المغير", "58 - المنيعة"
+    ];
+
+    const productsGrid = document.getElementById("productsGrid");
+    const productSelect = document.getElementById("productSelect");
+    const wilayaSelect = document.getElementById("wilayaSelect");
+    const carrierSelect = document.getElementById("carrierSelect");
+    const qtyInput = document.getElementById("qtyInput");
+    const subtotalText = document.getElementById("subtotalText");
+    const shippingText = document.getElementById("shippingText");
+    const totalText = document.getElementById("totalText");
+    const orderForm = document.getElementById("orderForm");
+
+    function formatDZD(amount) {
+      return `${Number(amount).toLocaleString("ar-DZ")} دج`;
+    }
+
+    function renderProducts() {
+      productsGrid.innerHTML = "";
+      productSelect.innerHTML = "";
+
+      PRODUCTS.forEach((p, idx) => {
+        const card = document.createElement("article");
+        card.className = "product-card";
+        card.innerHTML = `
+          <div>
+            <div class="product-img-wrap">
+              <img src="${p.img}" alt="${p.name}" loading="lazy" />
+            </div>
+            <div class="product-body">
+              <div>
+                <span class="product-cat">${p.category}</span>
+                <h3 class="product-name">${p.name}</h3>
+                <p class="product-desc">${p.desc}</p>
+              </div>
+              <div class="product-footer">
+                <span class="product-price">${formatDZD(p.price)}</span>
+                <button type="button" class="btn-outline" data-index="${idx}">اختيار</button>
+              </div>
+            </div>
+          </div>
+        `;
+        card.querySelector("button").addEventListener("click", () => {
+          productSelect.value = p.id;
+          updateSummary();
+          document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+        });
+        productsGrid.appendChild(card);
+
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = `${p.name} — ${formatDZD(p.price)}`;
+        productSelect.appendChild(opt);
+      });
+    }
+
+    function renderWilayas() {
+      wilayaSelect.innerHTML = "";
+      WILAYAS.forEach((w) => {
+        const opt = document.createElement("option");
+        opt.value = w;
+        opt.textContent = w;
+        if (w.startsWith("44")) opt.selected = true;
+        wilayaSelect.appendChild(opt);
+      });
+    }
+
+    function updateSummary() {
+      const selectedProduct = PRODUCTS.find((p) => p.id === productSelect.value) || PRODUCTS[0];
+      const qty = Math.max(1, parseInt(qtyInput.value || "1", 10));
+      const [, shippingCostStr] = carrierSelect.value.split("|");
+      const shipping = Number(shippingCostStr || 0);
+      const subtotal = selectedProduct.price * qty;
+      const total = subtotal + shipping;
+
+      subtotalText.textContent = formatDZD(subtotal);
+      shippingText.textContent = formatDZD(shipping);
+      totalText.textContent = formatDZD(total);
+    }
+
+    orderForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const wilaya = wilayaSelect.value;
+      const [carrierName, shippingCostStr] = carrierSelect.value.split("|");
+      const shipping = Number(shippingCostStr || 0);
+      const product = PRODUCTS.find((p) => p.id === productSelect.value) || PRODUCTS[0];
+      const qty = Math.max(1, parseInt(qtyInput.value || "1", 10));
+      const address = document.getElementById("addressInput").value.trim();
+      const total = product.price * qty + shipping;
+
+      const msg = [
+        "طلب جديد — أيوب للورود",
+        `الاسم: ${name}`,
+        `الهاتف: ${phone}`,
+        `الولاية: ${wilaya}`,
+        `شركة التوصيل: ${carrierName} (${formatDZD(shipping)})`,
+        `المنتج: ${product.name}`,
+        `الكمية: ${qty}`,
+        `المجموع الكلي: ${formatDZD(total)}`,
+        address ? `العنوان / ملاحظات: ${address}` : ""
+      ].filter(Boolean).join("\n");
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
     });
 
-    // زر الاتصال
-    document.querySelectorAll("[data-call]").forEach(function (a) {
-      a.href = "tel:+" + NUMBER;
-    });
+    productSelect.addEventListener("change", updateSummary);
+    carrierSelect.addEventListener("change", updateSummary);
+    qtyInput.addEventListener("input", updateSummary);
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-    // الصور: ضع صورك في مجلد images، وإذا وُجدت الصورة تعوّض الإيموجي
-    document.querySelectorAll("[data-img]").forEach(function (box) {
-      var img = new Image();
-      img.onload = function () {
-        box.style.backgroundImage = "url('" + box.dataset.img + "')";
-        box.textContent = "";
-      };
-      img.src = box.dataset.img;
-    });
+    renderProducts();
+    renderWilayas();
+    updateSummary();
   </script>
 </body>
 </html>
